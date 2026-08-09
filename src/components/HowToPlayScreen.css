@@ -1,0 +1,188 @@
+.rules-container {
+  min-height: 100vh;
+  background: #0d0d12;
+  color: #fff;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.rules-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #14141c;
+  border-bottom: 2px solid #d4af37;
+}
+
+.rules-title-group h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #d4af37;
+  letter-spacing: 2px;
+}
+
+.rules-title-group p {
+  margin: 5px 0 0 0;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.rules-nav {
+  display: flex;
+  gap: 15px;
+  padding: 15px 30px;
+  background: #1a1a24;
+  border-bottom: 1px solid #333;
+}
+
+.tab-btn {
+  background: #222230;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  border-color: #d4af37;
+  color: #fff;
+}
+
+.tab-btn.active {
+  background: #d4af37;
+  color: #000;
+  border-color: #d4af37;
+}
+
+.rules-content {
+  padding: 40px 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rules-section h2 {
+  color: #d4af37;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.rule-card {
+  background: #14141c;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+}
+
+.phase-num {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: rgba(212, 175, 55, 0.2);
+}
+
+.rule-card h3 {
+  color: #d4af37;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.rule-card p {
+  color: #bbb;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.zone-item {
+  background: #14141c;
+  border-left: 4px solid #d4af37;
+  padding: 15px 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+.zone-item h3 {
+  margin: 0 0 5px 0;
+  color: #fff;
+}
+
+.zone-item p {
+  margin: 0;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.pantheon-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.p-card {
+  padding: 24px;
+  border-radius: 8px;
+  border: 2px solid;
+  background: #14141c;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title Spacing */
+.p-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px; 
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+/* Identity Line Spacing */
+.p-card .p-identity {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #ddd;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+/* Description Text Spacing */
+.p-card .p-description {
+  font-size: 0.85rem;
+  line-height: 1.5; 
+  color: #aaa;
+  margin: 0;
+}
+
+.p-card.greek { border-color: #ffd700; }
+.p-card.roman { border-color: #c0392b; }
+.p-card.egyptian { border-color: #1abc9c; }
+.p-card.norse { border-color: #00d2ff; }
+
+.p-card p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #ccc;
+}

@@ -1,0 +1,167 @@
+/* Base Card Adjustments */
+.card-frame {
+  width: 180px;
+  height: 250px;
+  border-radius: 10px;
+  border: 3px solid #d4af37; /* Default gold */
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  box-sizing: border-box;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: sans-serif;
+}
+
+/* PANTHEON BORDER COLOR THEMES */
+
+/* Greek Pantheon - Olympic Gold & Celestial Blue */
+.card-frame.pantheon-greek {
+  border-color: #ffd700;
+  box-shadow: inset 0 0 8px rgba(255, 215, 0, 0.3);
+}
+.card-frame.pantheon-greek:hover {
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+}
+.card-frame.pantheon-greek .card-cost {
+  background: #ffd700;
+  color: #000;
+}
+
+/* Roman Pantheon - Imperial Crimson & Gold */
+.card-frame.pantheon-roman {
+  border-color: #c0392b;
+  box-shadow: inset 0 0 8px rgba(192, 57, 43, 0.3);
+}
+.card-frame.pantheon-roman:hover {
+  box-shadow: 0 8px 20px rgba(192, 57, 43, 0.5);
+}
+.card-frame.pantheon-roman .card-cost {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* Egyptian Pantheon - Nile Emerald & Dark Turquoise */
+.card-frame.pantheon-egyptian {
+  border-color: #1abc9c;
+  box-shadow: inset 0 0 8px rgba(26, 188, 156, 0.3);
+}
+.card-frame.pantheon-egyptian:hover {
+  box-shadow: 0 8px 20px rgba(26, 188, 156, 0.5);
+}
+.card-frame.pantheon-egyptian .card-cost {
+  background: #1abc9c;
+  color: #000;
+}
+
+/* Norse Pantheon - Glacial Cyan & Runic Frost */
+.card-frame.pantheon-norse {
+  border-color: #00d2ff;
+  box-shadow: inset 0 0 8px rgba(0, 210, 255, 0.3);
+}
+.card-frame.pantheon-norse:hover {
+  box-shadow: 0 8px 20px rgba(0, 210, 255, 0.5);
+}
+.card-frame.pantheon-norse .card-cost {
+  background: #00d2ff;
+  color: #000;
+}
+
+.card-frame:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+
+.card-frame.selected {
+  border-color: #00ffff;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.card-frame.tapped {
+  transform: rotate(90deg);
+  opacity: 0.8;
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.card-cost {
+  background: #d4af37;
+  color: #000;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+/* Art Container */
+.card-art-container {
+  width: 100%;
+  height: 105px;
+  margin: 4px 0;
+  border: 1px solid #555;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Type Bar */
+.card-type-bar {
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.7rem;
+  padding: 2px 4px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+}
+
+/* Text Box */
+.card-text-box {
+  flex-grow: 1;
+  background: rgba(0, 0, 0, 0.5);
+  margin-top: 4px;
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.card-text-box p {
+  margin: 0;
+}
+
+/* Stats Badge */
+.card-stats {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: #8b0000;
+  border: 1px solid #d4af37;
+  color: #fff;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}

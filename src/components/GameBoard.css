@@ -1,0 +1,151 @@
+/* Lock view to viewport */
+.game-board {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle, #1a1a24 0%, #08080c 100%);
+  color: #fff;
+  font-family: sans-serif;
+  user-select: none;
+  overflow: hidden; /* Prevents layout jumps */
+  box-sizing: border-box;
+}
+
+.board-header {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid #333;
+  flex-shrink: 0;
+}
+
+.exit-btn {
+  background: #331111;
+  border: 1px solid #ff4444;
+  color: #ffaaaa;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.phase-indicator {
+  color: #d4af37;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Board Arena Grid */
+.arena-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 20px;
+  overflow: hidden;
+}
+
+.player-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-bar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  width: fit-content;
+}
+
+.hp-badge {
+  color: #00ffcc;
+  font-size: 1rem;
+}
+
+.battlefield {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  height: 125px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  padding: 4px;
+}
+
+.field-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 36px;
+  background: rgba(0, 0, 0, 0.8);
+  border-top: 1px solid #d4af37;
+  border-bottom: 1px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.end-turn-btn {
+  background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 6px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.end-turn-btn:disabled {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.lands-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  height: 100px;
+}
+
+/* Overlapping Hand */
+.hand-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 130px;
+  margin-top: -10px;
+}
+
+.hand-card-wrapper {
+  margin-left: -35px; /* Overlap cards */
+  transition: transform 0.2s ease, z-index 0.2s ease;
+}
+
+.hand-card-wrapper:first-child {
+  margin-left: 0;
+}
+
+.hand-card-wrapper:hover {
+  transform: translateY(-25px) scale(1.15);
+  z-index: 100;
+}
+
+/* Scale down cards inside the board zones */
+.zone-card-scaled {
+  transform: scale(0.62);
+  transform-origin: center center;
+  margin: -45px -32px; /* Pull margin in to fit scaled dimensions */
+}

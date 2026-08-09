@@ -1,0 +1,156 @@
+.gallery-container {
+  min-height: 100vh;
+  background: #0d0d12;
+  color: #fff;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #14141c;
+  border-bottom: 2px solid #d4af37;
+}
+
+.gallery-title-group h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #d4af37;
+  letter-spacing: 2px;
+}
+
+.gallery-title-group p {
+  margin: 5px 0 0 0;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.gallery-title-group span {
+  color: #fff;
+  font-weight: bold;
+}
+
+.logout-button {
+  background: #331111;
+  border: 1px solid #ff5555;
+  color: #ff8888;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #551111;
+  color: #fff;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: 30px;
+  padding: 15px 30px;
+  background: #1a1a24;
+  border-bottom: 1px solid #333;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #888;
+  margin-right: 5px;
+}
+
+.filter-btn {
+  background: #222230;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #d4af37;
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: #d4af37;
+  color: #000;
+  border-color: #d4af37;
+  font-weight: bold;
+}
+
+/* Grid Layout */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  flex-grow: 1;
+  justify-items: center;
+}
+
+.card-wrapper {
+  transition: transform 0.2s;
+}
+
+.back-button {
+  background: #222230;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.back-button:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+.player-row {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+}
+
+.lands-sidebar {
+  width: 130px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: -30px; /* Stacks lands neatly */
+  padding: 8px 0;
+  overflow-y: auto;
+}
+
+.main-battle-zone {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-frame {
+  -webkit-user-drag: none;
+  user-select: none;
+}
