@@ -1,7 +1,7 @@
 import React from 'react';
 import './Card.css';
 
-export default function Card({ card, onClick, isSelected, isTapped }) {
+export default function Card({ card, onClick, isSelected, isTapped, isPlayable, compact }) {
   if (!card) return null;
 
   const isCreature = card.type === 'Creature';
@@ -10,33 +10,29 @@ export default function Card({ card, onClick, isSelected, isTapped }) {
 
   return (
     <div 
-      className={`card-frame ${pantheonClass} ${isSelected ? 'selected' : ''} ${isTapped ? 'tapped' : ''}`}
+      className={`card-frame ${pantheonClass} ${compact ? 'compact-board-card' : ''} ${isSelected ? 'selected' : ''} ${isTapped ? 'tapped-overlay' : ''} ${isPlayable ? 'playable-highlight' : ''}`}
       onClick={() => onClick && onClick(card)}
     >
+      {isTapped && <div className="tapped-symbol">↻</div>}
+
       <div className="card-header">
         <span className="card-name">{card.name}</span>
         {!isLand && <span className="card-cost">{card.cost}</span>}
       </div>
 
       <div className="card-art-container">
-        <img 
-          src={card.art} 
-          alt={card.name} 
-          className="card-art"
-          draggable={false} /* Disables native image dragging */
-          onError={(e) => {
-            e.target.src = 'https://via.placeholder.com/200x150?text=Card+Art';
-          }}
-        />
+        <img src={card.art} alt={card.name} className="card-art" draggable={false} />
       </div>
 
       <div className="card-type-bar">
-        <span>{card.pantheon} • {card.type}</span>
+        <span>{card.type}</span>
       </div>
 
-      <div className="card-text-box">
-        <p>{card.description}</p>
-      </div>
+      {!compact && (
+        <div className="card-text-box">
+          <p>{card.description}</p>
+        </div>
+      )}
 
       {isCreature && (
         <div className="card-stats">

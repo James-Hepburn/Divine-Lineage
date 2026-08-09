@@ -1,24 +1,4 @@
-/* Base Card Adjustments */
-.card-frame {
-  width: 180px;
-  height: 250px;
-  border-radius: 10px;
-  border: 3px solid #d4af37; /* Default gold */
-  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  padding: 6px;
-  box-sizing: border-box;
-  position: relative;
-  user-select: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  font-family: sans-serif;
-}
-
 /* PANTHEON BORDER COLOR THEMES */
-
 /* Greek Pantheon - Olympic Gold & Celestial Blue */
 .card-frame.pantheon-greek {
   border-color: #ffd700;
@@ -164,4 +144,148 @@
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.8rem;
+}
+
+/* Remove 90deg rotation on tapped */
+.card-frame.tapped {
+  transform: none !important;
+}
+
+/* Playable Card Highlight (MTG Arena Cyan/Orange Glow) */
+.card-frame.playable-highlight {
+  border-color: #00ffff !important;
+  box-shadow: 0 0 12px #00ffff, inset 0 0 8px rgba(0, 255, 255, 0.4) !important;
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 8px #00ffff; }
+  100% { box-shadow: 0 0 18px #00ffff, 0 0 25px rgba(0, 255, 255, 0.6); }
+}
+
+/* Tapped Symbol Overlay */
+.tapped-overlay {
+  filter: brightness(0.7);
+}
+
+.tapped-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #d4af37;
+  color: #d4af37;
+  font-size: 2.2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Inspect Button */
+.inspect-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #222;
+  border: 1px solid #d4af37;
+  color: #fff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.inspect-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Detail Modal View */
+.card-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.card-modal-content {
+  transform: scale(1.8); /* Enlarge card for detail inspection */
+}
+
+/* Card Size Variants */
+
+/* Default / Hand Size */
+.card-frame {
+  width: 130px;
+  height: 180px;
+  border-radius: 8px;
+  border: 2px solid #d4af37;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  box-sizing: border-box;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: sans-serif;
+  flex-shrink: 0;
+}
+
+/* Board Size (Scaled cleanly without layout overflow) */
+.card-frame.compact-board-card {
+  width: 95px;
+  height: 130px;
+  padding: 3px;
+}
+
+.card-frame.compact-board-card .card-header {
+  font-size: 0.65rem;
+  padding: 2px 4px;
+}
+
+.card-frame.compact-board-card .card-cost {
+  width: 15px;
+  height: 15px;
+  font-size: 0.65rem;
+}
+
+.card-frame.compact-board-card .card-art-container {
+  height: 55px;
+}
+
+.card-frame.compact-board-card .card-type-bar {
+  font-size: 0.55rem;
+  padding: 1px 2px;
+}
+
+.card-frame.compact-board-card .card-text-box {
+  display: none; /* Hide description on battlefield cards to fit cleanly like MTG Arena */
+}
+
+.card-frame.compact-board-card .card-stats {
+  font-size: 0.7rem;
+  padding: 1px 4px;
 }

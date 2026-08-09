@@ -1,4 +1,4 @@
-/* Lock view to viewport */
+/* Layout & Container Reset */
 .game-board {
   width: 100vw;
   height: 100vh;
@@ -8,7 +8,7 @@
   color: #fff;
   font-family: sans-serif;
   user-select: none;
-  overflow: hidden; /* Prevents layout jumps */
+  overflow: hidden;
   box-sizing: border-box;
 }
 
@@ -23,37 +23,105 @@
   flex-shrink: 0;
 }
 
-.exit-btn {
-  background: #331111;
-  border: 1px solid #ff4444;
-  color: #ffaaaa;
-  padding: 4px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.8rem;
-}
-
-.phase-indicator {
-  color: #d4af37;
-  font-weight: bold;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-}
-
-/* Board Arena Grid */
 .arena-container {
-  flex-grow: 1;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px 20px;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
-.player-zone {
+.player-row {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  min-height: 0; /* Prevents overflow pushing */
+}
+
+/* Sidebar Lands Area */
+.lands-sidebar {
+  width: 120px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  gap: -20px;
+  overflow-y: auto;
+}
+
+.main-battle-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+/* Battlefield Zone - Strictly Constrained */
+.battlefield {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  height: 140px; /* Explicit height */
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Center End Turn Divider */
+.field-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 38px;
+  background: rgba(0, 0, 0, 0.85);
+  border-top: 1px solid #d4af37;
+  border-bottom: 1px solid #d4af37;
+  flex-shrink: 0;
+  margin: 6px 0;
+}
+
+.end-turn-btn {
+  background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 6px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Hand Row Spacing */
+.hand-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 140px;
+  margin-top: 15px; /* Clean gap between creatures and hand */
+}
+
+.hand-card-wrapper {
+  margin-left: -20px;
+  transition: transform 0.2s ease, z-index 0.2s ease;
+}
+
+.hand-card-wrapper:first-child {
+  margin-left: 0;
+}
+
+.hand-card-wrapper:hover {
+  transform: translateY(-20px) scale(1.1);
+  z-index: 100;
 }
 
 .stats-bar {
@@ -73,38 +141,27 @@
   font-size: 1rem;
 }
 
-.battlefield {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  height: 125px;
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 6px;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  padding: 4px;
-}
-
-.field-divider {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 36px;
-  background: rgba(0, 0, 0, 0.8);
-  border-top: 1px solid #d4af37;
-  border-bottom: 1px solid #d4af37;
-  flex-shrink: 0;
-}
-
-.end-turn-btn {
-  background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
-  color: #000;
-  font-weight: bold;
-  border: none;
-  padding: 6px 20px;
+.exit-btn {
+  background: #331111;
+  border: 1px solid #ff4444;
+  color: #ffaaaa;
+  padding: 4px 10px;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+}
+
+.phase-indicator {
+  color: #d4af37;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.player-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .end-turn-btn:disabled {
@@ -120,32 +177,8 @@
   height: 100px;
 }
 
-/* Overlapping Hand */
-.hand-row {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 130px;
-  margin-top: -10px;
-}
-
-.hand-card-wrapper {
-  margin-left: -35px; /* Overlap cards */
-  transition: transform 0.2s ease, z-index 0.2s ease;
-}
-
-.hand-card-wrapper:first-child {
-  margin-left: 0;
-}
-
-.hand-card-wrapper:hover {
-  transform: translateY(-25px) scale(1.15);
-  z-index: 100;
-}
-
-/* Scale down cards inside the board zones */
-.zone-card-scaled {
-  transform: scale(0.62);
-  transform-origin: center center;
-  margin: -45px -32px; /* Pull margin in to fit scaled dimensions */
+/* Increased Spacing Between Hand and Battlefield */
+.hand-row.player-hand-spaced {
+  margin-top: 25px; /* Creates clean spacing between creatures and hand */
+  margin-bottom: 5px;
 }

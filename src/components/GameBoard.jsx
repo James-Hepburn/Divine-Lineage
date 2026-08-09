@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Card from './Card';
-import { createInitialGameState, playLand, tapLand, playCard } from '../utils/gameEngine';
+import { createInitialGameState, playLand, playCard } from '../utils/gameEngine';
 import { runAITurn } from '../utils/aiLogic';
 import './GameBoard.css';
 
@@ -8,8 +8,19 @@ export default function GameBoard({ playerPantheon, onExitGame }) {
   const [gameState, setGameState] = useState(() => 
     createInitialGameState(playerPantheon || 'Greek', 'Norse')
   );
+  const [inspectedCard, setInspectedCard] = useState(null);
 
   const isPlayerTurn = gameState.activePlayer === 'player';
+  const playerUntappedLands = gameState.player.lands.filter(l => !l.tapped).length;
+  const opponentUntappedLands = gameState.opponent.lands.filter(l => !l.tapped).length;
+
+  const isCardPlayable = (card) => {
+    if (!isPlayerTurn) return false;
+    if (card.type === 'Land') {
+      return gameState.player.landsPlayedThisTurn < 1;
+    }
+    return card.cost <= playerUntappedLands;
+  };
 
   const handleCardClick = (card) => {
     if (!isPlayerTurn) return;
@@ -19,11 +30,6 @@ export default function GameBoard({ playerPantheon, onExitGame }) {
     } else {
       setGameState(prev => playCard(prev, 'player', card.instanceId));
     }
-  };
-
-  const handleLandTap = (land) => {
-    if (!isPlayerTurn) return;
-    setGameState(prev => tapLand(prev, 'player', land.instanceId));
   };
 
   const handleEndTurn = () => {
@@ -38,25 +44,42 @@ export default function GameBoard({ playerPantheon, onExitGame }) {
 
   return (
     <div className="game-board">
-      <header className="board-header">
-        <button onClick={onExitGame} className="exit-btn">Concede Match</button>
-        <div className="phase-indicator">Turn {gameState.turn} — {gameState.activePlayer.toUpperCase()}'s Turn</div>
-      </header>
+        <header className="board-header">
+            <button onClick={onExitGame} className="exit-btn">Concede Match</button>
+            <div className="phase-indicator">{gameState.activePlayer.toUpperCase()}'S TURN</div>
+        </header>
 
       <div className="arena-container">
-        {/* Opponent Zone */}
-        <div className="player-zone opponent-zone">
-          <div className="stats-bar">
-            <span>AI ({gameState.opponent.pantheon})</span>
-            <span className="hp-badge">HP: {gameState.opponent.hp}</span>
-            <span>Favor: {gameState.opponent.favor}</span>
-          </div>
-          <div className="battlefield">
-            {gameState.opponent.battlefield.map(unit => (
-              <div key={unit.instanceId} className="zone-card-scaled">
-                <Card card={unit} isTapped={unit.tapped} />
-              </div>
+        {/* Opponent Row */}
+        <div className="player-row">
+          <div className="lands-sidebar">
+            {gameState.opponent.lands.map(land => (
+              <Card 
+                key={land.instanceId} 
+                card={land} 
+                isTapped={land.tapped} 
+                onInspect={setInspectedCard} 
+                compact={true} 
+              />
             ))}
+          </div>
+          <div className="main-battle-zone">
+            <div className="stats-bar">
+              <span>AI ({gameState.opponent.pantheon})</span>
+              <span className="hp-badge">HP: {gameState.opponent.hp}</span>
+              <span>Mana: {opponentUntappedLands}/{gameState.opponent.lands.length}</span>
+            </div>
+            <div className="battlefield">
+              {gameState.opponent.battlefield.map(unit => (
+                <Card 
+                  key={unit.instanceId} 
+                  card={unit} 
+                  isTapped={unit.tapped} 
+                  onInspect={setInspectedCard} 
+                  compact={true} 
+                />
+              ))}
+            </div>
           </div>
         </div>
 
@@ -71,41 +94,63 @@ export default function GameBoard({ playerPantheon, onExitGame }) {
           </button>
         </div>
 
-        {/* Player Zone */}
-        <div className="player-zone">
-          <div className="battlefield">
-            {gameState.player.battlefield.map(unit => (
-              <div key={unit.instanceId} className="zone-card-scaled">
-                <Card card={unit} isTapped={unit.tapped} />
-              </div>
-            ))}
-          </div>
-
-          {/* Player Lands */}
-          <div className="lands-row">
+        {/* Player Row */}
+        <div className="player-row">
+          <div className="lands-sidebar">
             {gameState.player.lands.map(land => (
-              <div key={land.instanceId} className="zone-card-scaled" onClick={() => handleLandTap(land)}>
-                <Card card={land} isTapped={land.tapped} />
-              </div>
+              <Card 
+                key={land.instanceId} 
+                card={land} 
+                isTapped={land.tapped} 
+                onInspect={setInspectedCard} 
+                compact={true} 
+              />
             ))}
           </div>
+          <div className="main-battle-zone">
+            <div className="battlefield">
+              {gameState.player.battlefield.map(unit => (
+                <Card 
+                  key={unit.instanceId} 
+                  card={unit} 
+                  isTapped={unit.tapped} 
+                  onInspect={setInspectedCard} 
+                  compact={true} 
+                />
+              ))}
+            </div>
 
-          {/* Player Hand */}
-          <div className="hand-row">
-            {gameState.player.hand.map(card => (
-              <div key={card.instanceId} className="hand-card-wrapper zone-card-scaled">
-                <Card card={card} onClick={handleCardClick} />
-              </div>
-            ))}
-          </div>
+            {/* Overlapping Player Hand */}
+            <div className="hand-row">
+              {gameState.player.hand.map(card => (
+                <div key={card.instanceId} className="hand-card-wrapper">
+                  <Card 
+                    card={card} 
+                    onClick={handleCardClick}
+                    isPlayable={isCardPlayable(card)}
+                    onInspect={setInspectedCard}
+                  />
+                </div>
+              ))}
+            </div>
 
-          <div className="stats-bar">
-            <span>{gameState.player.pantheon} Hero</span>
-            <span className="hp-badge">HP: {gameState.player.hp}</span>
-            <span>Favor: {gameState.player.favor}</span>
+            <div className="stats-bar">
+              <span>{gameState.player.pantheon} Hero</span>
+              <span className="hp-badge">HP: {gameState.player.hp}</span>
+              <span>Mana: {playerUntappedLands}/{gameState.player.lands.length}</span>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Detail Inspection Modal Overlay */}
+      {inspectedCard && (
+        <div className="card-modal-overlay" onClick={() => setInspectedCard(null)}>
+          <div className="card-modal-content">
+            <Card card={inspectedCard} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
